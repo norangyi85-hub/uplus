@@ -30,7 +30,7 @@ h1{font-size:34px;line-height:1.05;margin:0;font-weight:800;font-stretch:112%}
 #nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 #nav button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 </style>
-<div id="nav" role="tablist" hidden><button role="tab" data-v="g" aria-selected="true">공시지원금</button><button role="tab" data-v="p" aria-selected="false">요금제군</button><button role="tab" data-v="n" aria-selected="false">패널티</button></div>
+<div id="nav" role="tablist" hidden><button role="tab" data-v="g" aria-selected="true">공시지원금</button><button role="tab" data-v="p" aria-selected="false">요금제군</button><button role="tab" data-v="n" aria-selected="false">패널티</button><button role="tab" data-v="u" aria-selected="false">U+one</button></div>
 <input id="q" type="search" placeholder="모델 검색 (예: S26, 플립, 17프로)" autocomplete="off" hidden>
 </header>
 <style>
@@ -106,6 +106,40 @@ footer{color:var(--mute);font-size:12px;margin-top:22px;line-height:1.6}
 #nv .tt{font-size:20px;font-weight:900;color:light-dark(#d0021b,#ff6b7d);text-align:center;margin:6px 0 0}
 </style>
 <section id="nv" hidden><div class="tt">★★ 패널티 관련 공지 사항 ★★</div><div id="nls"></div></section>
+<style>
+#uv{margin-top:16px}
+#uv .ub{border-left:4px solid var(--red);background:var(--chip);padding:12px 14px;font-size:15px}
+#uv .ub b{color:var(--red)}
+#uv h3{margin:22px 0 8px;font-size:17px;font-weight:800;border-bottom:2px solid var(--ink);padding-bottom:6px}
+#uv ul{margin:0;padding-left:20px}#uv li{margin:4px 0;font-size:15px}
+#uv .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+#uv .st div{border:1px solid var(--line);padding:10px 12px}
+#uv .st small{display:block;color:var(--red);font-weight:800;font-size:12px}
+#uv .st b{display:block;font-size:16px;font-weight:800}
+#uv .st span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+#uv .tp{margin-top:8px;color:var(--mute);font-size:13px}
+#uv .ct{border-top:2px solid var(--ink)}
+#uv .ct div{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+#uv .ct b{font-size:18px;font-weight:800}
+</style>
+<section id="uv" hidden>
+<div class="ub"><b>'당신의 U+' 앱이 'U+one'으로 바뀌었어요.</b><br>2025년 10월 27일부터 '당신의 U+'와 'U+멤버십' 앱이 U+one 하나로 합쳐졌어요.</div>
+<h3>이미 '당신의 U+'를 쓰던 고객</h3>
+<ul><li>따로 설치하거나 다시 로그인하지 않아도 그대로 쓸 수 있어요.</li><li>스토어에서 <b>최신 버전으로 업데이트</b>만 하면 돼요.</li></ul>
+<h3>처음 설치하는 고객</h3>
+<div class="st">
+<div><small>STEP 1</small><b>앱 설치</b><span>스토어에서 'U+one' 검색 후 설치</span></div>
+<div><small>STEP 2</small><b>권한 동의</b><span>접근 권한 안내에 동의 (선택 권한은 생략 가능)</span></div>
+<div><small>STEP 3</small><b>로그인</b><span>U+ID로 로그인, 없으면 본인인증 후 가입</span></div>
+<div><small>STEP 4</small><b>이용 시작</b><span>요금·남은 데이터·약정·할부 확인</span></div>
+</div>
+<ul class="tp"><li>U+ID 하나로 U+의 여러 서비스를 함께 이용할 수 있어요.</li><li>휴대폰을 바꾸거나 앱을 다시 설치하면 본인확인을 한 번 더 할 수 있어요.</li><li>U+ 고객은 앱을 이용하는 동안 데이터 요금이 나가지 않아요.</li></ul>
+<h3>앱이 안 열리거나 멈출 때</h3>
+<ul><li><b>앱 초기화</b>: 앱 아이콘 길게 누르기 → 정보(ⓘ) → 저장공간 → 데이터 삭제</li><li><b>다시 설치</b>: 앱 삭제 후 스토어에서 최신 버전 설치</li></ul>
+<h3>문의처</h3>
+<div class="ct"><div><span>휴대폰에서</span><b>114 <small>(무료)</small></b></div><div><span>일반 전화</span><b>1544-0010 <small>(유료)</small></b></div><div><span>앱 문의 이메일</span><b style="font-size:14px">upluscsapp@lguplus.co.kr</b></div></div>
+<p class="tp">이메일 문의 때 이름, 휴대폰 번호, 휴대폰 모델을 같이 적으면 더 빨리 답변받을 수 있어요. 앱 화면과 메뉴 이름은 업데이트에 따라 달라질 수 있어요.</p>
+</section>
 <section id="pv" hidden>
 <input id="pq" type="search" placeholder="요금제 이름 검색 (예: 프리미어 레귤러, 데이터플랜)" autocomplete="off">
 <div class="fl" id="fc"><button data-c="" aria-pressed="true">전체</button><button data-c="일반" aria-pressed="false">일반군</button><button data-c="시니어" aria-pressed="false">시니어군</button><button data-c="주니어" aria-pressed="false">주니어군</button></div>
@@ -158,7 +192,7 @@ async function unlock(code){
 let PL=[],NP=null,view="g",pc_="",ps_=false;
 const nav=document.getElementById("nav"),pv=document.getElementById("pv"),pq=document.getElementById("pq"),pls=document.getElementById("pls"),nv=document.getElementById("nv"),nls=document.getElementById("nls"),fc=document.getElementById("fc"),fs=document.getElementById("fs"),ttl=document.getElementById("ttl");
 function setView(v){view=v;[...nav.children].forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
-  const g=v==="g";q.hidden=!g;pick.hidden=!g;card.hidden=!g||!cur;pv.hidden=v!=="p";nv.hidden=v!=="n";ttl.textContent=g?"U+ 공시지원금":v==="p"?"U+ 요금제군":"패널티 공지";if(v==="p")plist();if(v==="n")nlist();try{localStorage.setItem("gs_v",v)}catch(e){}}
+  const g=v==="g";q.hidden=!g;pick.hidden=!g;card.hidden=!g||!cur;pv.hidden=v!=="p";nv.hidden=v!=="n";document.getElementById("uv").hidden=v!=="u";ttl.textContent=g?"U+ 공시지원금":v==="p"?"U+ 요금제군":v==="u"?"U+one 로그인 안내":"패널티 공지";if(v==="p")plist();if(v==="n")nlist();try{localStorage.setItem("gs_v",v)}catch(e){}}
 function nlist(){
   if(!NP){nls.innerHTML='<div class="empty">공지가 없어요.</div>';return}
   nls.innerHTML=NP.groups.map(g=>'<h3>'+esc(g.g)+'</h3>'+g.i.map(x=>'<div class="it"><b>'+esc(x[0])+(x[2]?'<span class="pd">'+esc(x[2].replace(/\n/g," "))+'</span>':'')+'</b><span class="pn">'+esc(x[3])+'</span>'+(x[1]?'<span class="cd">'+esc(x[1])+'</span>':'')+(x[4]?'<span class="nt">'+esc(x[4])+'</span>':'')+'</div>').join('')).join('')+(NP.note?'<div class="gn">'+esc(NP.note)+'</div>':'');
@@ -186,7 +220,7 @@ async function tryCode(raw,quiet){
   else{try{localStorage.removeItem("gs_pc")}catch(e){}if(!quiet)msg.textContent="등록된 판매점 P코드가 아니에요. 담당 영업사원에게 문의해 주세요."}
 }
 gf.addEventListener("submit",e=>{e.preventDefault();tryCode(pc.value)});
-out.addEventListener("click",()=>{try{localStorage.removeItem("gs_pc")}catch(e){}D=[];PL=[];cur=null;card.hidden=true;pick.innerHTML="";pls.innerHTML="";pv.hidden=true;nv.hidden=true;nls.innerHTML="";NP=null;nav.hidden=true;pick.hidden=false;q.value="";q.hidden=true;out.hidden=true;gate.hidden=false;pc.value="";pc.focus()});
+out.addEventListener("click",()=>{try{localStorage.removeItem("gs_pc")}catch(e){}D=[];PL=[];cur=null;card.hidden=true;pick.innerHTML="";pls.innerHTML="";pv.hidden=true;nv.hidden=true;document.getElementById("uv").hidden=true;nls.innerHTML="";NP=null;nav.hidden=true;pick.hidden=false;q.value="";q.hidden=true;out.hidden=true;gate.hidden=false;pc.value="";pc.focus()});
 let saved=null;try{saved=localStorage.getItem("gs_pc")}catch(e){}
 if(saved)tryCode(saved,true);
 }
