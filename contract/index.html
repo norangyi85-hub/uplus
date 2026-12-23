@@ -52,6 +52,8 @@ const bizOk=v=>{const d=v.replace(/\D/g,'').split('').map(Number);if(d.length!=1
 const F=[['name','상호','text'],['biz','사업자등록번호','tel','000-00-00000'],['addr','사업장 주소','text'],['rep','대표자 성명','text'],['birth','대표자 생년월일','tel','예: 19900101'],['tel','연락처','tel','010-0000-0000']];
 for(const [k,l,t,p] of F){const a=document.createElement('label'),i=document.createElement('input');a.textContent=l;a.htmlFor=k;i.id=k;i.type=t;i.placeholder=p||'';i.maxLength=80;$('f').append(a,i)}
 const amt=(new URLSearchParams(location.hash.slice(1)).get('a')||'').replace(/\D/g,'');if(!+amt){$('bad').hidden=false;$('all').hidden=true}$('amt').textContent=amt?won(amt)+'원 이상':'';
+const fB=v=>{const d=v.replace(/\D/g,'').slice(0,10);return d.length>5?d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5):d.length>3?d.slice(0,3)+'-'+d.slice(3):d},fT=v=>{let d=v.replace(/\D/g,'');const a=d.startsWith('02')?2:3;d=d.slice(0,a+8);const r=d.slice(a);return r.length<=3?d.slice(0,a)+(r?'-'+r:''):r.length<=7?d.slice(0,a)+'-'+r.slice(0,3)+'-'+r.slice(3):d.slice(0,a)+'-'+r.slice(0,r.length-4)+'-'+r.slice(-4)};
+for(const [k,f] of [['biz',fB],['tel',fT]])$(k).addEventListener('input',e=>{const t=e.target,v=f(t.value);if(v!==t.value){t.value=v;try{t.setSelectionRange(v.length,v.length)}catch(x){}}});$('biz').maxLength=12;$('tel').maxLength=13;
 addEventListener('hashchange',()=>location.reload());
 if(/KAKAOTALK/i.test(navigator.userAgent)){$('ext').hidden=false;const go=()=>location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);$('extb').onclick=go;go()}
 const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove()};
