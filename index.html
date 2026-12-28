@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>U+ 공시지원금 조회</title>
-<meta name="claude:search" content="휴대폰 모델별 LG U+ 공시지원금 조회 페이지. 판매점 P코드를 입력해야 열린다. 요금제군 탭에서 월정액별 요금제 목록도 본다. 모델을 고르면 출고가, 공시일, 요금제 구간별 공시지원금이 크게 표시된다. 기변, 번이, 010신규 등 가입유형별로 금액이 다른 모델은 탭으로 나뉜다. 판매점에서 휴대폰으로 보는 공시표.">
+<meta name="claude:search" content="휴대폰 모델별 LG U+ 공시지원금 조회 페이지. 판매점 P코드를 입력해야 열린다. 요금제군 탭에서 월정액별 요금제 목록도 본다. 모델을 고르면 출고가, 공시일, 요금제 구간별 공시지원금이 크게 표시된다. 기변, 번이, 010신규 등 가입유형별로 금액이 다른 모델은 탭으로 나뉜다. 패널티 공지, U+one 로그인 안내, U+ 공지 탭도 있다. 판매점에서 휴대폰으로 보는 공시표.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#666,#a0a0a0);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--chip:light-dark(#f3f3f3,#1c1c1c)}
@@ -198,7 +198,7 @@ function alist(){
   av.innerHTML=AN.length?'<p class="ah">LG U+ 홈페이지 공지를 판매 업무에 맞게 정리한 내용이에요. 자세한 조건은 원문을 확인해 주세요.</p>'+AN.map((x,i)=>'<article class="an"><h3>'+esc(x.title)+'</h3><div class="am">'+(x.eff&&!x.title.includes(x.eff)?'시행 <b>'+esc(x.eff)+'</b> · ':'')+(x.reg?'등록 '+esc(x.reg):'')+'</div><div class="ax">'+esc(x.text)+'</div><div class="ab"><button class="cp" data-i="'+i+'">카톡 문구 복사</button>'+(/^https:\/\/www\.lguplus\.com\//.test(x.url||"")?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">U+ 공지 원문 보기</a>':'')+'</div></article>').join(''):'<div class="empty">등록된 공지가 없어요.</div>';
 }
 async function aload(){
-  try{const r=await fetch("notices.json?t="+Date.now(),{cache:"no-store"});const j=r.ok?await r.json():[];AN=Array.isArray(j)?j.filter(x=>x&&typeof x.title==="string"&&x.title&&typeof x.text==="string"&&x.text).map(x=>({title:x.title,text:x.text,eff:typeof x.eff==="string"?x.eff:"",reg:typeof x.reg==="string"?x.reg:"",url:typeof x.url==="string"?x.url:""})):[]}catch(e){AN=[]}
+  try{const r=await fetch("notices.json",{cache:"no-store"});const j=r.ok?await r.json():[];AN=Array.isArray(j)?j.filter(x=>x&&typeof x.title==="string"&&x.title&&typeof x.text==="string"&&x.text).map(x=>({title:x.title,text:x.text,eff:typeof x.eff==="string"?x.eff:"",reg:typeof x.reg==="string"?x.reg:"",url:typeof x.url==="string"?x.url:""})):[]}catch(e){AN=[]}
   ab.hidden=!AN.length;if(!AN.length&&view==="a")setView("g");else if(view==="a")alist();
 }
 av.addEventListener("click",async e=>{const b=e.target.closest(".cp");if(!b)return;const t=ktx(AN[+b.dataset.i]);let ok=false;
