@@ -31,7 +31,7 @@ h1{font-size:34px;line-height:1.05;margin:0;font-weight:800;font-stretch:112%}
 #nav button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 #nav[hidden]{display:none!important}
 </style>
-<div id="nav" role="tablist" hidden><button role="tab" data-v="g" aria-selected="true">공시지원금</button><button role="tab" data-v="p" aria-selected="false">요금제군</button><button role="tab" data-v="n" aria-selected="false">패널티</button><button role="tab" data-v="u" aria-selected="false">U+one</button></div>
+<div id="nav" role="tablist" hidden><button role="tab" data-v="g" aria-selected="true">공시지원금</button><button role="tab" data-v="p" aria-selected="false">요금제군</button><button role="tab" data-v="n" aria-selected="false">패널티</button><button role="tab" data-v="u" aria-selected="false">U+one</button><button role="tab" data-v="a" aria-selected="false" hidden>U+ 공지</button></div>
 <input id="q" type="search" placeholder="모델 검색 (예: S26, 플립, 17프로)" autocomplete="off" hidden>
 </header>
 <style>
@@ -124,6 +124,20 @@ footer{color:var(--mute);font-size:12px;margin-top:22px;line-height:1.6}
 #uv .ct b{font-size:18px;font-weight:800}
 </style>
 <section id="uv" hidden></section>
+<style>
+#av{margin-top:16px}
+#av .an{border:1px solid var(--line);padding:14px;margin:0 0 10px}
+#av .an h3{margin:0 0 4px;font-size:17px;font-weight:800;line-height:1.35}
+#av .am{color:var(--mute);font-size:13px;margin-bottom:8px}
+#av .am b{color:var(--red)}
+#av .ax{white-space:pre-line;font-size:15px;line-height:1.6;border-top:1px solid var(--line);padding-top:8px}
+#av .ab{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+#av .cp{min-height:44px;padding:0 16px;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer;border-radius:0}
+#av .cp:focus-visible,#av a:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+#av a{color:var(--mute);font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+#av .ah{color:var(--mute);font-size:13px;margin:0 0 10px}
+</style>
+<section id="av" hidden></section>
 <section id="pv" hidden>
 <input id="pq" type="search" placeholder="요금제 이름 검색 (예: 프리미어 레귤러, 데이터플랜)" autocomplete="off">
 <div class="fl" id="fc"><button data-c="" aria-pressed="true">전체</button><button data-c="일반" aria-pressed="false">일반군</button><button data-c="시니어" aria-pressed="false">시니어군</button><button data-c="주니어" aria-pressed="false">주니어군</button></div>
@@ -176,7 +190,20 @@ async function unlock(code){
 let PL=[],NP=null,view="g",pc_="",ps_=false;
 const nav=document.getElementById("nav"),pv=document.getElementById("pv"),pq=document.getElementById("pq"),pls=document.getElementById("pls"),nv=document.getElementById("nv"),nls=document.getElementById("nls"),fc=document.getElementById("fc"),fs=document.getElementById("fs"),ttl=document.getElementById("ttl");
 function setView(v){if(!D.length)return;view=v;[...nav.children].forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
-  const g=v==="g";q.hidden=!g;pick.hidden=!g;card.hidden=!g||!cur;pv.hidden=v!=="p";nv.hidden=v!=="n";document.getElementById("uv").hidden=v!=="u";ttl.textContent=g?"U+ 공시지원금":v==="p"?"U+ 요금제군":v==="u"?"U+one 로그인 안내":"패널티 공지";if(v==="p")plist();if(v==="n")nlist();try{localStorage.setItem("gs_v",v)}catch(e){}}
+  const g=v==="g";q.hidden=!g;pick.hidden=!g;card.hidden=!g||!cur;pv.hidden=v!=="p";nv.hidden=v!=="n";document.getElementById("uv").hidden=v!=="u";av.hidden=v!=="a";ttl.textContent=g?"U+ 공시지원금":v==="p"?"U+ 요금제군":v==="u"?"U+one 로그인 안내":v==="a"?"U+ 공지":"패널티 공지";if(v==="p")plist();if(v==="n")nlist();if(v==="a")alist();try{localStorage.setItem("gs_v",v)}catch(e){}}
+const av=document.getElementById("av"),ab=nav.querySelector('[data-v="a"]');let AN=[];
+const kk=s=>String(s).replace(/\d/g,d=>"("+d+")").replace(/\//g,"(슬래시)").replace(/~/g,"(물결)");
+const ktx=x=>(!x.eff?x.title:x.title.includes(x.eff)?kk(x.title):kk(x.eff))+"\n"+x.text;
+function alist(){
+  av.innerHTML=AN.length?'<p class="ah">LG U+ 홈페이지 공지를 판매 업무에 맞게 정리한 내용이에요. 자세한 조건은 원문을 확인해 주세요.</p>'+AN.map((x,i)=>'<article class="an"><h3>'+esc(x.title)+'</h3><div class="am">'+(x.eff&&!x.title.includes(x.eff)?'시행 <b>'+esc(x.eff)+'</b> · ':'')+(x.reg?'등록 '+esc(x.reg):'')+'</div><div class="ax">'+esc(x.text)+'</div><div class="ab"><button class="cp" data-i="'+i+'">카톡 문구 복사</button>'+(/^https:\/\/www\.lguplus\.com\//.test(x.url||"")?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">U+ 공지 원문 보기</a>':'')+'</div></article>').join(''):'<div class="empty">등록된 공지가 없어요.</div>';
+}
+async function aload(){
+  try{const r=await fetch("notices.json?t="+Date.now(),{cache:"no-store"});const j=r.ok?await r.json():[];AN=Array.isArray(j)?j.filter(x=>x&&typeof x.title==="string"&&x.title&&typeof x.text==="string"&&x.text).map(x=>({title:x.title,text:x.text,eff:typeof x.eff==="string"?x.eff:"",reg:typeof x.reg==="string"?x.reg:"",url:typeof x.url==="string"?x.url:""})):[]}catch(e){AN=[]}
+  ab.hidden=!AN.length;if(!AN.length&&view==="a")setView("g");else if(view==="a")alist();
+}
+av.addEventListener("click",async e=>{const b=e.target.closest(".cp");if(!b)return;const t=ktx(AN[+b.dataset.i]);let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(x){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(y){}}
+  b.textContent=ok?"복사했어요":"복사하지 못했어요";setTimeout(()=>{b.textContent="카톡 문구 복사"},1800)});
 function nlist(){
   if(!NP){nls.innerHTML='<div class="empty">공지가 없어요.</div>';return}
   nls.innerHTML=NP.groups.map(g=>'<h3>'+esc(g.g)+'</h3>'+g.i.map(x=>'<div class="it"><b>'+esc(x[0])+(x[2]?'<span class="pd">'+esc(x[2].replace(/\n/g," "))+'</span>':'')+'</b><span class="pn">'+esc(x[3])+'</span>'+(x[1]?'<span class="cd">'+esc(x[1])+'</span>':'')+(x[4]?'<span class="nt">'+esc(x[4])+'</span>':'')+'</div>').join('')).join('')+(NP.note?'<div class="gn">'+esc(NP.note)+'</div>':'');
@@ -193,7 +220,7 @@ nav.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView
 fc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pc_=b.dataset.c;[...fc.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));plist()});
 fs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ps_=!ps_;b.setAttribute("aria-pressed",String(ps_));plist()});
 pq.addEventListener("input",plist);
-function open_(){gate.hidden=true;nav.hidden=false;out.hidden=false;list();let v="g";try{v=localStorage.getItem("gs_v")||"g"}catch(e){}setView(v)}
+function open_(){gate.hidden=true;nav.hidden=false;out.hidden=false;list();let v="g";try{v=localStorage.getItem("gs_v")||"g"}catch(e){}setView(v);aload()}
 async function tryCode(raw,quiet){
   let c=String(raw||"").trim().toUpperCase().replace(/\s/g,"");if(/^\d{6}$/.test(c))c="P"+c;
   if(!/^P\d{6}$/.test(c)&&!/^O-[A-Z0-9]{16}$/.test(c)){if(!quiet)msg.textContent="P와 숫자 6자리로 입력해 주세요.";return}
@@ -204,7 +231,7 @@ async function tryCode(raw,quiet){
   else{try{localStorage.removeItem("gs_pc")}catch(e){}if(!quiet)msg.textContent="등록된 판매점 P코드가 아니에요. 담당 영업사원에게 문의해 주세요."}
 }
 gf.addEventListener("submit",e=>{e.preventDefault();tryCode(pc.value)});
-out.addEventListener("click",()=>{try{localStorage.removeItem("gs_pc")}catch(e){}D=[];PL=[];cur=null;card.hidden=true;pick.innerHTML="";pls.innerHTML="";pv.hidden=true;nv.hidden=true;document.getElementById("uv").hidden=true;document.getElementById("uv").innerHTML="";nls.innerHTML="";NP=null;nav.hidden=true;pick.hidden=false;q.value="";q.hidden=true;out.hidden=true;gate.hidden=false;pc.value="";pc.focus()});
+out.addEventListener("click",()=>{try{localStorage.removeItem("gs_pc")}catch(e){}D=[];PL=[];cur=null;card.hidden=true;pick.innerHTML="";pls.innerHTML="";pv.hidden=true;nv.hidden=true;document.getElementById("uv").hidden=true;document.getElementById("uv").innerHTML="";av.hidden=true;av.innerHTML="";AN=[];ab.hidden=true;nls.innerHTML="";NP=null;nav.hidden=true;pick.hidden=false;q.value="";q.hidden=true;out.hidden=true;gate.hidden=false;pc.value="";pc.focus()});
 let saved=null;try{saved=localStorage.getItem("gs_pc")}catch(e){}
 {const m=location.hash.match(/[#&]o=(O-[A-Z0-9]{16})/i);if(m){saved=m[1].toUpperCase();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}}
 if(saved)tryCode(saved,true);
