@@ -192,7 +192,7 @@ const nav=document.getElementById("nav"),pv=document.getElementById("pv"),pq=doc
 function setView(v){if(!D.length)return;view=v;[...nav.children].forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
   const g=v==="g";q.hidden=!g;pick.hidden=!g;card.hidden=!g||!cur;pv.hidden=v!=="p";nv.hidden=v!=="n";document.getElementById("uv").hidden=v!=="u";av.hidden=v!=="a";ttl.textContent=g?"U+ 공시지원금":v==="p"?"U+ 요금제군":v==="u"?"U+one 로그인 안내":v==="a"?"U+ 공지":"패널티 공지";if(v==="p")plist();if(v==="n")nlist();if(v==="a")alist();try{localStorage.setItem("gs_v",v)}catch(e){}}
 const av=document.getElementById("av"),ab=nav.querySelector('[data-v="a"]');let AN=[];
-const kk=s=>String(s).replace(/\d/g,d=>"("+d+")").replace(/\//g,"(슬래시)").replace(/~/g,"(물결)");
+const kk=s=>String(s).replace(/\d/g,d=>d+"\uFE0F\u20E3");
 const ktx=x=>(!x.eff?x.title:x.title.includes(x.eff)?kk(x.title):kk(x.eff))+"\n"+x.text;
 function alist(){
   av.innerHTML=AN.length?'<p class="ah">LG U+ 홈페이지 공지를 판매 업무에 맞게 정리한 내용이에요. 자세한 조건은 원문을 확인해 주세요.</p>'+AN.map((x,i)=>'<article class="an"><h3>'+esc(x.title)+'</h3><div class="am">'+(x.eff&&!x.title.includes(x.eff)?'시행 <b>'+esc(x.eff)+'</b> · ':'')+(x.reg?'등록 '+esc(x.reg):'')+'</div><div class="ax">'+esc(x.text)+'</div><div class="ab"><button class="cp" data-i="'+i+'">카톡 문구 복사</button>'+(/^https:\/\/www\.lguplus\.com\//.test(x.url||"")?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">U+ 공지 원문 보기</a>':'')+'</div></article>').join(''):'<div class="empty">등록된 공지가 없어요.</div>';
