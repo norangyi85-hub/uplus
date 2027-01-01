@@ -135,6 +135,13 @@ footer{color:var(--mute);font-size:12px;margin-top:22px;line-height:1.6}
 #av .cp{min-height:44px;padding:0 16px;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer;border-radius:0}
 #av .cp:focus-visible,#av a:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 #av a{color:var(--mute);font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+#av .ao{margin:18px 0 0}
+#av .ao summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border:1px solid var(--line);font-size:15px;font-weight:800;cursor:pointer;list-style:none}
+#av .ao summary::-webkit-details-marker{display:none}
+#av .ao summary::after{content:"펼치기";color:var(--mute);font-size:13px;font-weight:400}
+#av .ao[open] summary::after{content:"접기"}
+#av .ao[open] summary{margin-bottom:10px}
+#av .ao summary:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 #av .ah{color:var(--mute);font-size:13px;margin:0 0 10px}
 </style>
 <section id="av" hidden></section>
@@ -195,10 +202,12 @@ const av=document.getElementById("av"),ab=nav.querySelector('[data-v="a"]');let 
 const kk=s=>String(s).replace(/\d/g,d=>d+"\uFE0F\u20E3");
 const ktx=x=>(!x.eff?x.title:x.title.includes(x.eff)?kk(x.title):kk(x.eff))+"\n"+x.text;
 function alist(){
-  av.innerHTML=AN.length?'<p class="ah">LG U+ 홈페이지 공지를 판매 업무에 맞게 정리한 내용이에요. 자세한 조건은 원문을 확인해 주세요.</p>'+AN.map((x,i)=>'<article class="an"><h3>'+esc(x.title)+'</h3><div class="am">'+(x.eff&&!x.title.includes(x.eff)?'시행 <b>'+esc(x.eff)+'</b> · ':'')+(x.reg?'등록 '+esc(x.reg):'')+'</div><div class="ax">'+esc(x.text)+'</div><div class="ab"><button class="cp" data-i="'+i+'">카톡 문구 복사</button>'+(/^https:\/\/www\.lguplus\.com\//.test(x.url||"")?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">U+ 공지 원문 보기</a>':'')+'</div></article>').join(''):'<div class="empty">등록된 공지가 없어요.</div>';
+  const art=(x,i)=>'<article class="an"><h3>'+esc(x.title)+'</h3><div class="am">'+(x.eff&&!x.title.includes(x.eff)?'시행 <b>'+esc(x.eff)+'</b> · ':'')+(x.reg?'등록 '+esc(x.reg):'')+'</div><div class="ax">'+esc(x.text)+'</div><div class="ab"><button class="cp" data-i="'+i+'">카톡 문구 복사</button>'+(/^https:\/\/www\.lguplus\.com\//.test(x.url||"")?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">U+ 공지 원문 보기</a>':'')+'</div></article>';
+  const now=[],olds={};AN.forEach((x,i)=>{if(x.old)(olds[x.old]=olds[x.old]||[]).push(art(x,i));else now.push(art(x,i))});
+  av.innerHTML=AN.length?'<p class="ah">LG U+ 홈페이지 공지를 판매 업무에 맞게 정리한 내용이에요. 자세한 조건은 원문을 확인해 주세요.</p>'+(now.join('')||'<div class="empty">새 공지가 없어요.</div>')+Object.keys(olds).map(k=>'<details class="ao"><summary>지난 공지 보기 ('+esc(k)+')</summary>'+olds[k].join('')+'</details>').join(''):'<div class="empty">등록된 공지가 없어요.</div>';
 }
 async function aload(){
-  try{const r=await fetch("notices.json",{cache:"no-store"});const j=r.ok?await r.json():[];AN=Array.isArray(j)?j.filter(x=>x&&typeof x.title==="string"&&x.title&&typeof x.text==="string"&&x.text).map(x=>({title:x.title,text:x.text,eff:typeof x.eff==="string"?x.eff:"",reg:typeof x.reg==="string"?x.reg:"",url:typeof x.url==="string"?x.url:""})):[]}catch(e){AN=[]}
+  try{const r=await fetch("notices.json",{cache:"no-store"});const j=r.ok?await r.json():[];AN=Array.isArray(j)?j.filter(x=>x&&typeof x.title==="string"&&x.title&&typeof x.text==="string"&&x.text).map(x=>({title:x.title,text:x.text,eff:typeof x.eff==="string"?x.eff:"",reg:typeof x.reg==="string"?x.reg:"",url:typeof x.url==="string"?x.url:"",old:typeof x.old==="string"?x.old:""})):[]}catch(e){AN=[]}
   ab.hidden=!AN.length;if(!AN.length&&view==="a")setView("g");else if(view==="a")alist();
 }
 av.addEventListener("click",async e=>{const b=e.target.closest(".cp");if(!b)return;const t=ktx(AN[+b.dataset.i]);let ok=false;
